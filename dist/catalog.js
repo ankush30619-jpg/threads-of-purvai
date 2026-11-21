@@ -1,9 +1,9 @@
 "use strict";
 const GROUPS = [
-  {id:"tailoring",name:"Suits & blazers",photo:"category-tailoring",alt:"An espresso pinstripe suit with a sculpted lapel",description:"Sharp jackets, softly structured separates and complete suits."},
-  {id:"shirts",name:"Shirts & blouses",photo:"category-shirts",alt:"An ivory silk blouse in soft window light",description:"Fluid silk, crisp poplin and the ease of an open collar."},
-  {id:"dresses",name:"Dresses",photo:"category-dresses",alt:"A sculpted burgundy dress with an asymmetric neckline",description:"Fluid lines for a quiet afternoon or an evening out."},
-  {id:"outerwear",name:"Outerwear",photo:"category-outerwear",alt:"A camel wrap coat with a self-tie belt",description:"The final layer, from a generous wrap coat to a belted trench."},
+  {id:"tailoring",sample:"pinstripe-suit",name:"Suits & blazers",photo:"category-tailoring",alt:"An espresso pinstripe suit with a sculpted lapel",description:"Sharp jackets, softly structured separates and complete suits."},
+  {id:"shirts",sample:"silk-blouse",name:"Shirts & blouses",photo:"category-shirts",alt:"An ivory silk blouse in soft window light",description:"Fluid silk, crisp poplin and the ease of an open collar."},
+  {id:"dresses",sample:"drape-dress",name:"Dresses",photo:"category-dresses",alt:"A sculpted burgundy dress with an asymmetric neckline",description:"Fluid lines for a quiet afternoon or an evening out."},
+  {id:"outerwear",sample:"camel-coat",name:"Outerwear",photo:"category-outerwear",alt:"A camel wrap coat with a self-tie belt",description:"The final layer, from a generous wrap coat to a belted trench."},
   {id:"bottoms",name:"Trousers & skirts",photo:"wide-trouser",alt:"Navy pleated wide-leg trousers",description:"Soft pleats and generous lengths, cut to move."}
 ];
 const PRODUCTS = [
@@ -27,6 +27,7 @@ const CAMPAIGNS = [
   {photo:"campaign-hand",alt:"A tailor hand-stitching the lapel of a dark wool blazer",label:"INSIDE THE ATELIER",title:"In the",italic:"making.",description:"Choose a cloth, refine the details and shape a piece around your measurements.",cta:"Enter The Atelier",link:"#/atelier",second:"Read our story",next:"#/story"}
 ];
 const ICON_PATHS={
+  weave:'<path d="m3 12 9-9 9 9-9 9zM6 9l9 9M9 6l9 9M6 15l9-9M9 18l9-9"/>',east:'<path d="M3 12h17m-6-6 6 6-6 6"/>',
   search:'<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>',
   heart:'<path d="M20.2 5.6a5.2 5.2 0 0 0-7.4 0l-.8.9-.8-.9a5.2 5.2 0 0 0-7.4 7.3L12 21l8.2-8.1a5.2 5.2 0 0 0 0-7.3Z"/>',
   bag:'<path d="M5 7.8h14l1.1 13H3.9l1.1-13Z"/><path d="M8.6 9.1V6a3.4 3.4 0 0 1 6.8 0v3.1"/>',

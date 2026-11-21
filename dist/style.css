@@ -382,3 +382,44 @@ fieldset{border:0;padding:0 0 12px;min-width:0}legend{padding:0}
 }
 .design-thumb{width:100%;aspect-ratio:3/4;background:#e9e3d9;display:grid;place-items:center;overflow:hidden}
 .design-thumb .garment-drawing{width:100%;height:100%;position:static;filter:none}
+.category-link,.look-frame{display:block}
+.category-image,.product-pic>a{position:relative}
+.fabric-card .fabric-layer,.pdp-photo .pdp-fabric{position:absolute;inset:0;object-fit:cover;opacity:var(--cloth,0);transition:opacity .48s ease,transform .65s var(--ease);pointer-events:none}
+.fabric-card.show-fabric,.pdp-photo.fabric-view{--cloth:1}
+.fabric-caption{position:absolute;bottom:0;left:0;right:0;padding:36px 14px 12px;color:white;background:linear-gradient(transparent,#17171ac7);font-family:var(--serif);font-size:1.35rem;opacity:var(--cloth,0);transition:opacity .45s}
+.category-material{display:grid;grid-template-rows:var(--material-row,0fr);transition:grid-template-rows .42s}
+.category-material small{overflow:hidden;letter-spacing:.035em;font-size:.76rem}
+.show-fabric{--material-row:1fr}
+.fabric-toggle{position:absolute;z-index:2;top:3px;left:5px;min-height:43px;display:grid;align-items:center}
+.fabric-toggle-pill{display:flex;align-items:center;gap:4px;background:#fbf8f0eb;border-radius:18px;color:#302922;padding:5px 8px;font-size:.72rem}
+.fabric-toggle svg{width:15px;height:15px}
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+.fabric-card:hover{--cloth:1;--material-row:1fr}
+.fabric-toggle:not(:focus-visible){opacity:0;pointer-events:none}
+}
+.material-section{padding-top:0}
+.material-layout{display:grid;grid-template-columns:1.12fr 1fr;background:#e9e7e1}
+.material-plate{position:relative;min-height:405px;overflow:hidden;background:#575452}
+.study-image{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .55s,transform .9s var(--ease)}
+.study-image.selected{opacity:1;transform:none}
+.material-editorial{padding:clamp(25px,4vw,72px);align-self:center}
+.material-editorial h2{font-size:clamp(3rem,4.7vw,5.6rem);margin:15px 0}
+.study-intro,.study-detail p,.look-drawer-intro{font-size:.91rem;color:var(--soft)}
+.study-swatches{display:flex;gap:9px;margin:16px 0 20px}
+.study-swatch{width:45px;height:45px;padding:3px;border:1px solid transparent;border-radius:50%}
+.study-swatch[aria-pressed=true]{border-color:#40382e}.study-swatch img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.study-detail{border-top:1px solid #c3beb4;padding-top:15px;min-height:145px}.study-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.study-title h3{font-size:1.75rem;line-height:1.12}.study-title span{font-size:.75rem;color:var(--soft)}
+.study-detail p{margin:6px 0 11px;max-width:42ch}.study-shop,.look-cta,.look-item-price{display:inline-flex;align-items:center;gap:8px}
+.study-shop svg,.look-cta svg,.look-item-price svg{width:16px;height:16px}
+.look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,28px)}
+.look-action{width:100%;display:block;text-align:left}.look-frame{aspect-ratio:4/5;overflow:hidden;background:var(--stone)}
+.look-frame img{width:100%;height:100%;object-fit:cover;transition:transform .75s var(--ease)}
+.look-action:hover img,.look-action:focus-visible img{transform:scale(1.035)}
+.look-bottom{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.look-name{font:400 clamp(1.6rem,2.5vw,3rem)/1.1 var(--serif)}.look-cta{font-size:.79rem}
+.look-drawer-photo img{width:100%;max-height:38vh;object-fit:contain;background:var(--stone)}.look-drawer-intro{margin:16px 0 6px}
+.look-item{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.look-item img{width:54px;height:70px;object-fit:cover}.look-item strong{font:400 1.26rem var(--serif)}.look-item small{display:block;font-size:.76rem;color:var(--soft)}.look-item-price{font-size:.83rem}
+.look-section+.heritage{border-top:1px solid var(--line)}
+@media(max-width:700px){.material-layout{grid-template-columns:1fr}.material-plate{min-height:0;aspect-ratio:1.5}.material-editorial{padding:24px}.study-detail{min-height:0}.look-grid{grid-template-columns:repeat(3,78%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:0 0 12px}.look-card{scroll-snap-align:start}.look-bottom{padding:9px 0}.material-section{padding-top:0}}
