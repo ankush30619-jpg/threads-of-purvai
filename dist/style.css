@@ -442,3 +442,7 @@ fieldset{border:0;padding:0 0 12px;min-width:0}legend{padding:0}
 }
 @media(max-width:365px){.bag-item{grid-template-columns:53px 1fr auto;gap:7px}.bag-item-controls{flex-wrap:wrap}.bag-thumb img{width:53px;height:72px}.size-options{gap:4px}.hero-actions{gap:8px}.form-pair{grid-template-columns:1fr}}
 @media(max-width:345px){.nav-wrap{padding-inline:5px}.brand{width:105px}.nav-wrap .bag-count{right:0}}
+.brand{width:min(138px,calc(2 * (78px - 10px)))}
+@media(max-width:980px){.brand{width:121px}}
+@media(max-width:760px){.brand{width:108px}}
+@media(max-width:345px){.brand{width:100px}}
