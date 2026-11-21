@@ -206,6 +206,19 @@ function submitForm(event){
   if(f.id==="contact-form"){const text=`${values.get("subject")}\n\n${values.get("message")}\n\n${values.get("name")}\n${values.get("email")}`;document.getElementById("contact-status").textContent="Your enquiry is prepared below. You can select and copy it.";let draft=document.getElementById("enquiry-draft");if(!draft){draft=document.createElement("textarea");draft.id="enquiry-draft";draft.readOnly=true;draft.rows=6;draft.setAttribute("aria-label","Prepared enquiry");f.append(draft);}draft.value=text;draft.focus();draft.select();return;}
   if(f.id==="checkout-form"&&bag.length){const code="PV-"+(typeof crypto.randomUUID==="function"?crypto.randomUUID().slice(0,8):Date.now().toString(36)).toUpperCase();latestOrder={ref:code,total:moneyTotal(),items:bag.map(l=>({name:getProduct(l.id).name,qty:l.qty,amount:l.qty*l.price}))};saveStore("order",latestOrder);bag=[];saveStore("bag",bag);updateCounts();goTo("#/order?ref="+code);}
 }
+let heroTouch = null;
+document.addEventListener("touchstart", event => {
+  const touch = event.touches[0];
+  heroTouch = event.touches.length === 1 && event.target.closest(".hero") && !event.target.closest("button,a")
+    ? {x: touch.clientX, y: touch.clientY} : null;
+}, {passive:true});
+document.addEventListener("touchcancel", () => { heroTouch = null; }, {passive:true});
+document.addEventListener("touchend", event => {
+  if (!heroTouch) return;
+  const touch = event.changedTouches[0], dx = touch.clientX - heroTouch.x, dy = touch.clientY - heroTouch.y;
+  heroTouch = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.6 * Math.abs(dy)) setSlide(slide + (dx < 0 ? 1 : -1));
+}, {passive:true});
 document.addEventListener("click",handleClick);
 document.addEventListener("submit",submitForm);
 document.addEventListener("change",e=>{const n=e.target;if(n.id==="shop-sort"){goTo(queryURL(routeInfo().params,{sort:n.value}));}else if(n.id==="studio-garment"){goTo("#/atelier?piece="+encodeURIComponent(n.value));}else if(n.id==="studio-size"&&studio){studio.size=n.value;}});

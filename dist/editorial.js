@@ -17,9 +17,12 @@ function fabricAlt(piece) {
   return `${piece.colour} ${piece.fabric.toLowerCase()} in close-up under silver-toned light`;
 }
 
+
 function fabricLayers(piece, photo, alt) {
-  return imageTag(photo, alt, 'class="outfit-layer"') +
-    imageTag("fabric-" + piece.id, "", 'class="fabric-layer" aria-hidden="true"');
+  const cardImage = (name, description, layer, hidden = "") => imageTag(name, description,
+    `class="${layer}" ${hidden} srcset="assets/${name}-card.webp 360w, assets/${name}.webp ${name.startsWith("fabric-") ? 553 : 557}w" sizes="(max-width:760px) 46vw, 23vw"`);
+  return cardImage(photo, alt, "outfit-layer") +
+    cardImage("fabric-" + piece.id, "", "fabric-layer", 'aria-hidden="true"');
 }
 
 function fabricToggle(piece) {

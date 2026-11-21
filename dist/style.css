@@ -423,3 +423,22 @@ fieldset{border:0;padding:0 0 12px;min-width:0}legend{padding:0}
 .look-item img{width:54px;height:70px;object-fit:cover}.look-item strong{font:400 1.26rem var(--serif)}.look-item small{display:block;font-size:.76rem;color:var(--soft)}.look-item-price{font-size:.83rem}
 .look-section+.heritage{border-top:1px solid var(--line)}
 @media(max-width:700px){.material-layout{grid-template-columns:1fr}.material-plate{min-height:0;aspect-ratio:1.5}.material-editorial{padding:24px}.study-detail{min-height:0}.look-grid{grid-template-columns:repeat(3,78%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:0 0 12px}.look-card{scroll-snap-align:start}.look-bottom{padding:9px 0}.material-section{padding-top:0}}
+@media(max-width:760px){
+  :root{--pad:clamp(14px,4.7vw,24px)}
+  .nav-wrap{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));gap:2px}
+  .mobile-tools,.nav-tools{gap:0}.nav-wrap .icon-button{width:44px;min-height:44px}
+  .nav-wrap .desktop-tool{display:none}.brand{width:clamp(112px,32vw,140px)}
+  .hero{touch-action:pan-y pinch-zoom}.hero-arrows button,.hero-pager .slide-play{width:44px;height:44px}.hero-pager{bottom:8px}
+  .hero-actions{flex-wrap:wrap;row-gap:3px}.hero-actions .hero-secondary{display:inline-flex;align-items:center;min-height:44px;border:0;text-decoration:underline;text-underline-offset:4px}
+  .gallery-tabs button,.tabs button,.studio-steps button,.size-options .choice,.choice,.studio-actions .btn,.drawer .icon-button,.guide-options button{min-height:44px}
+  .quantity button,.quantity.small button{min-width:34px;min-height:44px}.fabric-toggle{min-height:44px}
+  .save-product{width:44px;height:44px;background:radial-gradient(circle,#fffaf2ed 50%,transparent 52%);top:1px;right:1px}
+  .drawer-body{padding-bottom:max(25px,env(safe-area-inset-bottom))}.drawer{height:100vh;height:100dvh}
+  .fields input,.fields select,.fields textarea,.control-label select,.measure-grid input,.subscribe-row input,.search-box input,.sort-label select{font-size:16px}
+  .listing-tools{flex-wrap:wrap}.sort-label select{max-width:155px}
+  .fabric-grid>*{min-width:0}.guide-table{table-layout:fixed}.guide-table td,.guide-table th{overflow-wrap:anywhere}
+  .look-grid{overscroll-behavior-x:contain}.buy-row .btn{padding-inline:12px}.look-item-price{gap:3px}
+  .study-swatch,.fabric-toggle,.save-product,.look-action{touch-action:manipulation}
+}
+@media(max-width:365px){.bag-item{grid-template-columns:53px 1fr auto;gap:7px}.bag-item-controls{flex-wrap:wrap}.bag-thumb img{width:53px;height:72px}.size-options{gap:4px}.hero-actions{gap:8px}.form-pair{grid-template-columns:1fr}}
+@media(max-width:345px){.nav-wrap{padding-inline:5px}.brand{width:105px}.nav-wrap .bag-count{right:0}}
