@@ -151,7 +151,7 @@ function navigate(){
   else if(path==="/shop"){content=shopPage(params);name="The wardrobe";}
   else if(path.startsWith("/product/")){const p=getProduct(path.split("/")[2]);if(p){content=productPage(p);name=p.name;}}
   else if(path==="/wishlist"){content=wishlistPage();name="Wishlist";}
-  else if(path==="/atelier"){content=atelierPage(params.get("piece"));name="The Atelier";}
+  else if(path==="/atelier"||path.startsWith("/design/")||path.startsWith("/collections/")||path==="/fabric-library"||path==="/how-it-works"){content=window.purvaiDesignerPage?window.purvaiDesignerPage(path,params):atelierPage(params.get("piece"));name="The Atelier";}
   else if(path==="/story"){content=storyPage();name="Our Story";}
   else if(path==="/care"){content=carePage();name="Garment care";}
   else if(path==="/privacy"){content=privacyPage();name="Privacy";}
@@ -161,7 +161,7 @@ function navigate(){
   if(!content){name="Page not found";content=`<section class="inner-shell narrow">${emptyState("Page not found.","The piece or page you are looking for is unavailable.","Explore the collection")}</section>`;}
   document.body.classList.toggle("campaign-home",path==="/");main.innerHTML=content;document.title=`${name} | Threads of Purvai`;
   document.querySelectorAll("[data-nav]").forEach(a=>{const mark=a.dataset.nav;const active=path==="/"+mark||path==="/shop"&&params.get("dept")===mark;if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-  updateCounts();observeSections();if(path==="/"&&scrollHomeSection(params.get("section"))){routedOnce=true;return;}if(routedOnce&&!(previous===path&&["/shop","/atelier"].includes(path))){window.scrollTo({top:0,behavior:"instant"});main.focus({preventScroll:true});}routedOnce=true;
+  updateCounts();observeSections();if(document.getElementById("purvai-designer"))window.purvaiDesignerMount?.(path,params);if(path==="/"&&scrollHomeSection(params.get("section"))){routedOnce=true;return;}if(routedOnce&&!(previous===path&&["/shop","/atelier"].includes(path))){window.scrollTo({top:0,behavior:"instant"});main.focus({preventScroll:true});}routedOnce=true;
 }
 function goTo(href){if(panel.open)closePanel(false);if(location.hash===href){navigate();return;}location.hash=href;}
 function pickProductSize(button){pdSize=button.dataset.pdSize;document.querySelectorAll("[data-pd-size]").forEach(el=>{const active=el===button;el.classList.toggle("chosen",active);el.setAttribute("aria-pressed",String(active));});document.getElementById("pd-error").textContent="";}
@@ -239,5 +239,7 @@ window.addEventListener("hashchange",navigate);
 window.addEventListener("storage",e=>{if(e.key===STORAGE+"bag"){const list=readStore("bag",[]);if(Array.isArray(list)){bag=list.filter(validLine);updateCounts();if(activePanel==="bag")renderPanel();if(currentPage==="/checkout")refreshCheckout();}}if(e.key===STORAGE+"wishlist"){const list=readStore("wishlist",[]);if(Array.isArray(list)){wishes=list;updateCounts();if(currentPage==="/wishlist"||currentPage==="/shop"||currentPage.startsWith("/product/")||currentPage==="/")navigate();}}});
 document.querySelectorAll("[data-icon]").forEach(el=>{el.innerHTML=icon(el.dataset.icon);});
 document.getElementById("site-footer").innerHTML=footerContent();
+window.purvaiDesignerAddLine=addLine;
+window.purvaiDesignerNavigate=navigate;
 navigate();
 
