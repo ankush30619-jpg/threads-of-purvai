@@ -33,14 +33,39 @@ const shoppingGuides = {
   }
 };
 
-function guideBanner(path, action) {
-  const guide = shoppingGuides[path];
-  return `<section class="guide-banner" aria-label="${guide.name}"><img src="assets/${guide.image}.webp" loading="lazy" alt="${guide.alt}"><div class="guide-banner-copy"><small>${guide.name}</small><h2>${guide.heading}</h2><a href="#${path}">${action} →</a></div></section>`;
-}
-
-function cutFeature() {
-  return `<section class="cut-feature"><img src="assets/wide-trouser.webp" alt="Pleated wide-leg trousers" loading="lazy"><div><small>THE FITTING ROOM</small><h2>Follow the line.</h2><p>Straight, tapered or wide? See where each cut gives you room and how it falls over your shoe.</p><a href="#/trouser-guide">Compare trouser cuts →</a></div></section>`;
-}
+customElements.define("purvai-guide-carousel", class extends HTMLElement {
+  connectedCallback() {
+    const guides = Object.entries(shoppingGuides);
+    let index = 0;
+    let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.innerHTML = `<section class="guide-banner guide-carousel" aria-label="Shopping guides" aria-roledescription="carousel">
+      <div class="guide-track">${guides.map(([path,g],i)=>`<div class="guide-frame" ${i ? "inert" : ""}>
+        ${imageTag(g.image,g.alt)}<div class="guide-banner-copy"><small>${g.name}</small><h2>${g.heading}</h2>
+        <a href="#${path}">Explore ${g.name.toLowerCase()} →</a></div></div>`).join("")}</div>
+      <div class="guide-pager"><button type="button" aria-label="Previous guide">←</button><span>1 / ${guides.length}</span><button type="button" aria-label="Next guide">→</button><button type="button" data-play></button></div>
+    </section>`;
+    const track = this.querySelector(".guide-track");
+    const [prev,next,play] = this.querySelectorAll("button");
+    const move = direction => {
+      index = (index + direction + guides.length) % guides.length;
+      track.style.transform = `translateX(-${index*100}%)`;
+      Array.from(track.children).forEach((frame,i)=>{frame.inert = i !== index});
+      this.querySelector(".guide-pager span").textContent = `${index+1} / ${guides.length}`;
+    };
+    const refresh = () => {play.textContent = playing ? "Pause" : "Play";};
+    const manual = direction => {playing=false;refresh();move(direction)};
+    prev.onclick=()=>manual(-1);
+    next.onclick=()=>manual(1);
+    play.onclick=()=>{playing=!playing;refresh()};
+    refresh();
+    this.observer = new IntersectionObserver(([entry])=>{this.inView=entry.isIntersecting});
+    this.observer.observe(this);
+    this.timer=setInterval(()=>{
+      if(playing && this.inView && !document.hidden && !this.querySelector(".guide-frame:focus-within")) move(1);
+    },5500);
+  }
+  disconnectedCallback(){clearInterval(this.timer);this.observer?.disconnect();}
+});
 
 function guideBody(path, guide) {
   if (path === "/occasion-edit") return `<div class="occasion-grid">${guide.choices.map(([occasion,id,note,pair]) => {
