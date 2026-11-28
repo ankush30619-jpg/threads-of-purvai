@@ -26,3 +26,24 @@
 .fashion-home .cloth-ribbon h2{font:400 clamp(2rem,4vw,4.5rem)/1.05 Georgia,serif;text-transform:none;margin:.25em 0}
 .cloth-ribbon small{letter-spacing:.15em}.cloth-ribbon a{font-size:.85rem}
 .ribbon-swatches{display:flex;flex:1;max-width:620px;gap:14px}.ribbon-swatches a{flex:1;text-align:left}.ribbon-swatches img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;margin-bottom:8px}
+.guide-banner{position:relative;isolation:isolate;width:100%;margin:0;display:grid;align-items:end;min-height:clamp(350px,39vw,620px);overflow:hidden;color:#fff}
+.guide-banner::before{content:"";height:7px;position:absolute;inset:0 0 auto;background:#977656;z-index:1}
+.guide-banner>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.guide-banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#281d16c9,transparent 78%),linear-gradient(0deg,#20160e70,transparent 65%)}
+.guide-banner-copy,.cut-feature>div{padding:clamp(24px,6vw,98px)}
+.guide-banner small,.cut-feature small{font-size:.73rem;letter-spacing:.16em;text-transform:uppercase}
+.fashion-home .guide-banner h2,.fashion-home .cut-feature h2,.shopping-guide h1,.shopping-guide h2{font-family:Georgia,serif;font-weight:400;text-transform:none;letter-spacing:-.045em}
+.fashion-home .guide-banner h2,.fashion-home .cut-feature h2{font-size:clamp(2.4rem,6vw,6rem);line-height:1.02;max-width:13ch;margin:.2em 0 .4em}
+.guide-banner a,.cut-feature a,.shopping-guide article a,.measure-steps a{display:inline-block;border-bottom:1px solid currentColor;padding:8px 0;font-size:.88rem}
+.cut-feature,.shopping-guide header{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#eee6db;color:#382a20}
+.cut-feature>img,.shopping-guide header>img{display:block;width:100%;height:clamp(325px,37vw,570px);object-fit:cover;object-position:center 49%}
+.cut-feature p,.shopping-guide p{line-height:1.7;max-width:44ch}
+.shopping-guide header>div,.occasion-grid,.cut-comparison,.measure-steps{padding:clamp(25px,5vw,78px)}
+.shopping-guide h1{font-size:clamp(2.6rem,6vw,6rem);line-height:1.04;margin:.6em 0 .25em}
+.occasion-grid,.cut-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,70px)}
+.occasion-grid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.shopping-guide article a{margin-right:16px}
+.shopping-guide article h2,.measure-steps h2{font-size:clamp(1.6rem,3vw,3rem);margin:20px 0 10px}
+.cut-comparison article,.measure-steps details{border-top:1px solid #bcae9d}
+.measure-steps{max-width:920px;margin:auto}.measure-steps summary{cursor:pointer;padding:18px 0;font-weight:550}.measure-steps details p{margin:0 0 20px;max-width:65ch}
+.measure-steps>div{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:700px){.cut-feature,.shopping-guide header,.occasion-grid,.cut-comparison{grid-template-columns:1fr}.cut-feature>img,.shopping-guide header>img{height:300px}.guide-banner{min-height:360px}.guide-banner-copy{padding-bottom:36px}}
