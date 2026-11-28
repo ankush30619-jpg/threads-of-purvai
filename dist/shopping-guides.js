@@ -39,9 +39,9 @@ customElements.define("purvai-guide-carousel", class extends HTMLElement {
     let index = 0;
     let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.innerHTML = `<section class="guide-banner guide-carousel" aria-label="Shopping guides" aria-roledescription="carousel">
-      <div class="guide-track">${guides.map(([path,g],i)=>`<div class="guide-frame" ${i ? "inert" : ""}>
+      <div class="guide-track">${guides.map(([path,g],i)=>`<div class="guide-frame" aria-hidden="${i !== 0}" ${i ? "inert" : ""}>
         ${imageTag(g.image,g.alt)}<div class="guide-banner-copy"><small>${g.name}</small><h2>${g.heading}</h2>
-        <a href="#${path}">Explore ${g.name.toLowerCase()} →</a></div></div>`).join("")}</div>
+        <a href="#${path}">${g.name} →</a></div></div>`).join("")}</div>
       <div class="guide-pager"><button type="button" aria-label="Previous guide">←</button><span>1 / ${guides.length}</span><button type="button" aria-label="Next guide">→</button><button type="button" data-play></button></div>
     </section>`;
     const track = this.querySelector(".guide-track");
@@ -49,7 +49,10 @@ customElements.define("purvai-guide-carousel", class extends HTMLElement {
     const move = direction => {
       index = (index + direction + guides.length) % guides.length;
       track.style.transform = `translateX(-${index*100}%)`;
-      Array.from(track.children).forEach((frame,i)=>{frame.inert = i !== index});
+      Array.from(track.children).forEach((frame,i)=>{
+        frame.inert = i !== index;
+        frame.setAttribute("aria-hidden",String(frame.inert));
+      });
       this.querySelector(".guide-pager span").textContent = `${index+1} / ${guides.length}`;
     };
     const refresh = () => {play.textContent = playing ? "Pause" : "Play";};
