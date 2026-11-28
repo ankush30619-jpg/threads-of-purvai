@@ -111,7 +111,24 @@ function clothSignal(name,x,y,shade){
     default:return 1;
   }
 }
-function tint(target,s,piece){
+const weaveCache = new Map();
+async function loadWeave(url) {
+  if (!url) return null;
+  if (weaveCache.has(url)) return weaveCache.get(url);
+  const task = readImage(url).then(image => {
+    const tile = surface(48,48), ctx = tile.getContext('2d');
+    ctx.drawImage(image,0,0,48,48);
+    const {data} = ctx.getImageData(0,0,48,48);
+    const light = Float32Array.from({length:48*48},(_,p) =>
+      .22*data[p*4]+.69*data[p*4+1]+.09*data[p*4+2]);
+    const mean = light.reduce((a,b)=>a+b,0)/light.length || 1;
+    return light.map(value=>clamp(value/mean,.65,1.35));
+  }).catch(()=>null);
+  if (weaveCache.size >= 32) weaveCache.delete(weaveCache.keys().next().value);
+  weaveCache.set(url,task);
+  return task;
+}
+function tint(target,s,piece,weaves){
   const out=surface();const ctx=out.getContext('2d');const img=new ImageData(target.color,W,H);const a=img.data,m=target.mask;const garments=[s.jacket,s.trousers,s.shirt];const colors=garments.map(g=>rgb(g.color));
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const i=4*(y*W+x); if(!a[i+3])continue;
@@ -119,7 +136,10 @@ function tint(target,s,piece){
     const shade=(a[i]*.22+a[i+1]*.69+a[i+2]*.09)/128;
     for(let k=0;k<3;k++){
       const strength=m[i+k]/255;if(!strength)continue;
-      const value=shade*clothSignal(garments[k].pattern,x,y,shade);
+      const tile=weaves[k];
+      const column=((x+Math.round((shade-1)*14))%48+48)%48;
+      const texture=tile ? tile[(y%48)*48+column] : 1;
+      const value=shade*texture*clothSignal(garments[k].pattern,x,y,shade);
       for(let c=0;c<3;c++){
         // Soft specular component keeps the weave and seams visible even in charcoal cloth.
         const col=colors[k][c];const result=Math.min(255,col*value+Math.max(0,value-1)*(255-col)*.12);
@@ -195,8 +215,8 @@ async function render(canvas,input,piece){
   if(piece){s.framing='full';s.view='front';s.showJacket=piece!=='trousers';}
   let photo,box;
   if(s.framing==='lining'&&!piece){photo=await liningFrame(s);box=[0,0,photo.width,photo.height];}
-  else {const source=await assemble(s);if(pending.get(canvas)!==request)return false;
-    photo=tint(source,s,piece); if(piece!=='trousers')buttons(photo,s);photo=fitted(photo,s);box=crops[s.framing]||crops.full;
+  else {const [source,...weaves]=await Promise.all([assemble(s),loadWeave(s.jacket.swatch),loadWeave(s.trousers.swatch)]);if(pending.get(canvas)!==request)return false;
+    photo=tint(source,s,piece,weaves); if(piece!=='trousers')buttons(photo,s);photo=fitted(photo,s);box=crops[s.framing]||crops.full;
   }
   if(pending.get(canvas)!==request)return false;
   let [x,y,w,h]=box;

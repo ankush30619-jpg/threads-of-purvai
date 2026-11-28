@@ -1,0 +1,28 @@
+.edition-links,.edition-stories,.house-edition header{display:grid;gap:clamp(14px,2vw,36px)}
+.edition-links{grid-template-columns:1fr 1fr;padding:clamp(20px,4vw,70px) var(--pad);background:#f6f2eb}
+.edition-links>a{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:clamp(14px,2.4vw,40px);background:#fffcf8}
+.edition-links img{width:100%;height:clamp(160px,17vw,255px);object-fit:cover}
+.edition-links small,.house-edition header div>a{letter-spacing:.12em;text-transform:uppercase;font-size:.68rem}
+.fashion-home .edition-links h2,.house-edition h1,.house-edition h2{font-family:var(--serif,Georgia),serif;text-transform:none;font-weight:400;letter-spacing:-.04em}
+.fashion-home .edition-links h2{font-size:clamp(1.5rem,3vw,3rem);line-height:1.04;margin:.42em 0}
+.edition-links span,.edition-stories a:last-child{font-size:.83rem;border-bottom:1px solid #a39077}
+.house-edition header{grid-template-columns:1fr 1.1fr;align-items:center;background:#ede6dc}
+.house-edition header>div{padding:var(--pad);font-size:.8rem}
+.house-edition header img{width:100%;height:clamp(310px,40vw,600px);object-fit:cover}
+.house-edition h1{font-size:clamp(3rem,7vw,7.4rem);line-height:.97;margin:.45em 0 .24em}
+.house-edition p{max-width:39ch;line-height:1.65;color:#625349}
+.edition-stories{grid-template-columns:repeat(3,minmax(0,1fr));padding:clamp(30px,6vw,95px) var(--pad)}
+.edition-stories img{width:100%;aspect-ratio:4/4.7;object-fit:cover}.edition-stories h2{font-size:2rem;margin:.5em 0 .1em}
+.designer-tools{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:.8rem;margin-bottom:12px}.designer-tools select,.designer-tools button{padding:8px;border:1px solid #b5a593;background:#fff}
+.cloth-pair{font-size:.82rem;color:#675445;margin:0 0 12px}
+@media(max-width:740px){.edition-links,.edition-stories,.house-edition header{grid-template-columns:1fr}.house-edition header img{height:240px}.edition-stories section{margin-bottom:1.4rem}.edition-links img{height:145px}}
+.designer-stage.magnified canvas{transform:scale(1.6);transform-origin:50% 38%}
+.campaign-home .hero{height:clamp(550px,60vw,840px)}
+.campaign-home .hero-shade{background:linear-gradient(90deg,#19120cca,transparent 74%),linear-gradient(180deg,#19120c50,transparent 30%)}
+@media(min-width:1000px){#purvai-designer{grid-template-columns:minmax(375px,36%) minmax(0,1fr)}.designer-controls{grid-row:1;grid-column:1}.designer-gallery{grid-row:1;grid-column:2}}
+@media(max-width:740px){.campaign-home .hero{height:clamp(510px,75svh,710px)}}
+@media(prefers-reduced-motion:reduce){.hero-copy,.hero-image,.hero-image img{animation:none!important;transition:none!important}}
+.cloth-ribbon{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:clamp(32px,6vw,86px) var(--pad);background:#38291f;color:#fff8ef}
+.fashion-home .cloth-ribbon h2{font:400 clamp(2rem,4vw,4.5rem)/1.05 Georgia,serif;text-transform:none;margin:.25em 0}
+.cloth-ribbon small{letter-spacing:.15em}.cloth-ribbon a{font-size:.85rem}
+.ribbon-swatches{display:flex;flex:1;max-width:620px;gap:14px}.ribbon-swatches a{flex:1;text-align:left}.ribbon-swatches img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;margin-bottom:8px}

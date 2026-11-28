@@ -22,6 +22,7 @@ const PRODUCTS = [
 ];
 const EU_SIZES={women:[32,34,36,38,40,42,44,46,48,50],men:[44,46,48,50,52,54,56,58,60,62]};
 const CAMPAIGNS = [
+  {photo:"campaign-trio",mobile:"campaign-trio",alt:"The Purvai collection on a limestone rooftop",label:"THE NEW COLLECTION",title:"Style. Confidence.",italic:"You.",description:"European silhouettes, shaped by Indian craftsmanship.",cta:"Shop womenswear",link:"#/shop?dept=women",second:"Open the lookbook",next:"#/lookbook"},
   {photo:"campaign-woman",alt:"A woman wearing an ivory double-breasted suit in a sunlit European studio",label:"AUTUMN / WINTER 2026",title:"The Tailoring",italic:"Edit.",description:"Where Indian heritage meets modern European style.",cta:"Shop the collection",link:"#/shop?edit=autumn",second:"Discover custom fit",next:"#/atelier"},
   {photo:"campaign-man",alt:"A charcoal tailored suit worn with an open white shirt in the city",label:"THE MENSWEAR EDIT",title:"An easier",italic:"silhouette.",description:"Soft shoulders and relaxed lines give everyday tailoring room to move.",cta:"Explore menswear",link:"#/shop?dept=men",second:"View all pieces",next:"#/shop"},
   {photo:"campaign-hand",alt:"A tailor hand-stitching the lapel of a dark wool blazer",label:"INSIDE THE ATELIER",title:"In the",italic:"making.",description:"Choose a cloth, refine the details and shape a piece around your measurements.",cta:"Enter The Atelier",link:"#/atelier",second:"Read our story",next:"#/story"}
