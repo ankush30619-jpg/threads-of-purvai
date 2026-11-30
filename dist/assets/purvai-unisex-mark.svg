@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Threads of Purvai TP monogram">
+  <rect width="256" height="256" rx="28" fill="#fcfaf6"/>
+  <g transform="translate(22 18) scale(.82)" fill="none" stroke="#3b271c" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M34 48h188M128 48v188"/>
+    <path d="M68 97c38-28 121-30 149 4 31 38-2 83-55 83H95"/>
+    <path d="M67 130c42-25 111-18 127 13" stroke="#9b7358" stroke-width="9"/>
+  </g>
+</svg>

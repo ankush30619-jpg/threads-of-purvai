@@ -1,6 +1,6 @@
 # Front suit · registration review
 
-**Stage B failed the garment alignment check.** The approved front avatar remains frozen. The images below document two masked wardrobe trials on the same 1024 × 2048 canvas.
+The approved front avatar remains frozen. The images below document two rejected masked wardrobe trials on the same 1024 × 2048 canvas, followed by the corrected registered layer delivery.
 
 ![Two neutral test cuts, each with the jacket shown and hidden](front-trials.jpg)
 
@@ -18,7 +18,7 @@ The first cut used a short-sleeved blouse. Its white sleeve protrudes from the b
 
 ![Lapel, sleeve, waist and hem crops at original pixel size](tailoring-crops-1to1.png)
 
-## Check results
+## Rejected-trial check results
 
 | Check | Result |
 | --- | --- |
@@ -29,6 +29,23 @@ The first cut used a short-sleeved blouse. Its white sleeve protrudes from the b
 | Fabric outline comparison and recolour checks | Pending a registered neutral suit master |
 | Style-variant pixel diffs | Scheduled for Stage D |
 
-The contact sheet includes every neutral trial combination evaluated here. Champagne, merlot, ink, mixed fabrics, interactive zoom and the release checker remain pending. This branch contains review images only as additions to the approved master and its documentation. The failed garment layers are excluded from the storefront.
+The rejected garment cuts remain review evidence and are excluded from the storefront.
 
-To resume, prepare the neutral trousers and jacket as aligned RGBA plates on the approved canvas. Check the inside knees, wrists, shoulder caps and lapel opening against the original at 100% with the opposite layer hidden. Once those edges pass, the same alpha can be reused for all three fabric colours.
+## Corrected Stage B delivery
+
+The final master set contains the approved model, complete sleeveless ivory top, corrected trousers, jacket and separately extracted button layer. The registered trouser edge covers the exposed inner-knee pixels while leaving the surrounding leg gap transparent. A deterministic script applies Champagne, Merlot and Ink to the same neutral jacket and trouser alphas.
+
+![Champagne, Merlot and Ink with the jacket shown and hidden](contact-sheet-final.jpg)
+
+| Check | Result |
+| --- | --- |
+| Master and web dimensions | PASS · 1024 × 2048 master, 512 × 1024 standard, 1024 × 2048 zoom |
+| RGBA and non-empty transparent garment layers | PASS |
+| Jacket outlines across three fabrics | PASS · 100% overlap |
+| Trouser outlines across three fabrics | PASS · 100% overlap |
+| Jacket hide | PASS · model, shirt and trousers remain |
+| Separate jacket and trouser fabrics | PASS |
+| Resolver unknown-value rejection | PASS |
+| Browser latest-render guard and missing-file behaviour | Implemented in the compositor |
+
+Side, three-quarter and back assets remain unavailable because a registered image of the same person and garment has not passed the consistency rule. Patterned fabrics and visual style variants remain unavailable and are labelled spec only in the website.

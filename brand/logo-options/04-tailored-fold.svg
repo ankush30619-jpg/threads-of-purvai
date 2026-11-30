@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Threads of Purvai tailored fold logo</title>
+  <desc id="desc">Two interlocking fabric folds paired with a modern mixed-case wordmark.</desc>
+  <g transform="translate(50 52)">
+    <path d="M8 38L86 2l73 58-42 27-37-30-49 23z" fill="#3b271c"/>
+    <path d="M31 136l49 24 37-30 42 27-73 58-78-36z" fill="#9b7358"/>
+    <path d="M159 60l69-31 37 41-92 51z" fill="#3b271c"/>
+    <path d="M159 157l69 31 37-41-92-51z" fill="#3b271c"/>
+  </g>
+  <text x="360" y="146" fill="#171411" font-family="Georgia, 'Times New Roman', serif" font-size="73" letter-spacing="4">Threads of</text>
+  <text x="354" y="246" fill="#3b271c" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="600" letter-spacing="10">PURVAI</text>
+</svg>

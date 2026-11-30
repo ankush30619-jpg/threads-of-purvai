@@ -38,9 +38,13 @@ On Windows, use `py -m http.server 8000 --directory dist`. Open `http://localhos
 
 ## How the model preview actually works
 
-Sumissura was a reference for the shopping workflow. This repository contains Purvai's implementation. Browser Canvas composites fixed-angle photographs, garment masks and style parts. Tailoring swatches contribute colour, texture and shading. Front, three-quarter, side and back are discrete views. The renderer also supports relevant close-ups, including lapel, pocket, buttons, cuff and lining.
+Sumissura was a reference for shopping behaviour. This repository contains Purvai's original implementation and assets. The trouser-suit front view now uses the approved Purvai model and registered transparent WebP layers in `dist/atelier-layers/`: model, ivory top, trousers, jacket and buttons. `phase0/manifest.json` defines the stack and `phase0/tools/renders.py` checks dimensions, transparency and fabric-outline equality. Champagne, Merlot and Ink are the approved layered SAMPLE fabrics. Standard and zoom canvases are 512 × 1024 and 1024 × 2048. Side, three-quarter, back, patterned cloth and style-variant layers remain unavailable and are not implied by the interface.
+
+The earlier renderer remains available for other garment families and legacy suit records. Browser Canvas composites those fixed-angle photographs, garment masks and style parts. Tailoring swatches contribute colour, texture and shading. Check the exact renderer path before describing a choice as visual.
 
 The main fabric and bottom fabric have independent IDs for suit designs. Changing the active fabric target should update the correct swatch highlight, visual and estimate. Rapid selections can finish loading out of order; preserve the latest-render guard. Keep the garment-specific defaults so a lapel choice does not leak into a dress design.
+
+Gender-neutral logo working files are in `brand/logo-options/`. The current preview uses `dist/assets/purvai-unisex.svg`, based on option 01, plus the square TP favicon. The original signature asset remains tracked for comparison.
 
 Visual support differs by garment. Check `visualKeys` and the actual renderer together. A **spec only** choice is recorded in the design; it must be labelled until a matching preview exists. Customer-photo try-on is a locally positioned overlay, not a body scan, generative AI service or fit measurement.
 

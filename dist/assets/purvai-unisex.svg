@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Threads of Purvai woven monogram logo</title>
+  <desc id="desc">A gender-neutral TP monogram paired with a refined serif wordmark.</desc>
+  <g fill="none" stroke="#3b271c" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M74 66h188M168 66v188"/>
+    <path d="M108 115c38-28 121-30 149 4 31 38-2 83-55 83h-67"/>
+    <path d="M107 148c42-25 111-18 127 13" stroke="#9b7358" stroke-width="9"/>
+  </g>
+  <text x="330" y="151" fill="#171411" font-family="Georgia, 'Times New Roman', serif" font-size="78" letter-spacing="12">THREADS OF</text>
+  <text x="326" y="245" fill="#3b271c" font-family="Georgia, 'Times New Roman', serif" font-size="116" letter-spacing="8">PURVAI</text>
+</svg>

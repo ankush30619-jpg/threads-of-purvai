@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "masterSize": { "width": 1024, "height": 2048 },
+  "webSizes": {
+    "std": { "width": 512, "height": 1024 },
+    "zoom": { "width": 1024, "height": 2048 }
+  },
+  "views": ["front"],
+  "fabrics": [
+    { "id": "crepe-champagne", "name": "Champagne", "colour": "#d3b68d" },
+    { "id": "crepe-merlot", "name": "Merlot", "colour": "#643b45" },
+    { "id": "crepe-ink", "name": "Ink", "colour": "#272d3c" }
+  ],
+  "options": {
+    "showJacket": [true, false]
+  },
+  "stack": ["model", "shirt", "trousers", "jacket", "buttons"],
+  "assets": {
+    "model": "common/{view}__model.webp",
+    "shirt": "common/{view}__shirt.webp",
+    "trousers": "{trouserFabric}/{view}__trousers.webp",
+    "jacket": "{jacketFabric}/{view}__jacket.webp",
+    "buttons": "common/{view}__buttons.webp"
+  }
+}

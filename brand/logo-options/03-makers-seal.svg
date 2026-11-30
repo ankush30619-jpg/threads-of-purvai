@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Threads of Purvai maker's seal logo</title>
+  <desc id="desc">A circular loom-inspired maker's seal with a timeless serif wordmark.</desc>
+  <g transform="translate(164 160)" fill="none" stroke="#3b271c">
+    <circle r="116" stroke-width="8"/>
+    <circle r="98" stroke-width="2"/>
+    <path d="M-52-59v118M0-75v150M52-59v118M-76-38h152M-63 12H63M-76 58h152" stroke-width="10"/>
+    <path d="M-76-38h24v50H0v46h52" stroke="#9b7358" stroke-width="12"/>
+  </g>
+  <text x="350" y="145" fill="#171411" font-family="Georgia, 'Times New Roman', serif" font-size="75" letter-spacing="11">THREADS OF</text>
+  <text x="346" y="242" fill="#3b271c" font-family="Georgia, 'Times New Roman', serif" font-size="116" letter-spacing="7">PURVAI</text>
+</svg>

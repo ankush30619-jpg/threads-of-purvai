@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Threads of Purvai wind and weave logo</title>
+  <desc id="desc">Three flowing parallel lines paired with a restrained uppercase wordmark.</desc>
+  <g fill="none" stroke-linecap="round">
+    <path d="M58 100h70c48 0 46-38 96-38h72" stroke="#3b271c" stroke-width="15"/>
+    <path d="M58 151h81c51 0 48-36 97-36h60" stroke="#9b7358" stroke-width="15"/>
+    <path d="M58 202h70c48 0 46-36 96-36h72" stroke="#3b271c" stroke-width="15"/>
+  </g>
+  <text x="350" y="150" fill="#171411" font-family="Arial, Helvetica, sans-serif" font-size="74" font-weight="600" letter-spacing="13">THREADS OF</text>
+  <text x="345" y="239" fill="#3b271c" font-family="Arial, Helvetica, sans-serif" font-size="105" font-weight="300" letter-spacing="18">PURVAI</text>
+</svg>
