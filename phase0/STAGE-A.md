@@ -2,7 +2,7 @@
 
 ![Front-view avatar in a neutral fitting base](masters/common/front__avatar.png)
 
-Please review the face, body proportions and stance. The approved image will be the fixed source for the front view. If you want a change, identify it before the first garment is cut.
+The owner approved the face, body proportions and stance on 30 November 2026. The PNG identified below is the frozen source for the front view.
 
 ## Master
 
@@ -16,4 +16,4 @@ Please review the face, body proportions and stance. The approved image will be 
 
 The entire head, both hands and both shoes are visible. At close range, the skin looks slightly smooth. The enlargement preserves the pose and does not add photographic detail.
 
-This stage has one image and one view. The studio background is part of the master. Garment-edge crops, transparency checks, fabric outline comparisons and style-region pixel diffs require Stage B or later assets. The storefront continues to use its existing designer while this image is under review.
+This stage has one image and one view. The studio background is part of the master. Garment-edge crops, transparency checks, fabric outline comparisons and style-region pixel diffs require Stage B or later assets. The storefront continues to use its existing designer during the layered suit trials.
