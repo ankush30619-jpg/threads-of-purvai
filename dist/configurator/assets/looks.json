@@ -1,0 +1,119 @@
+{
+ "sizes": {
+  "std": [
+   864,
+   1548
+  ],
+  "zoom": [
+   1536,
+   2752
+  ]
+ },
+ "looks": {
+  "notch-straight": {
+   "jacketShade": 115.4,
+   "trouserShade": 95.7,
+   "buttons": 2
+  },
+  "notch-wide": {
+   "jacketShade": 115.4,
+   "trouserShade": 100.0,
+   "buttons": 2
+  },
+  "notch-tapered": {
+   "jacketShade": 115.4,
+   "trouserShade": 103.2,
+   "buttons": 2
+  },
+  "peak-straight": {
+   "jacketShade": 113.4,
+   "trouserShade": 94.0,
+   "buttons": 2
+  },
+  "peak-wide": {
+   "jacketShade": 113.4,
+   "trouserShade": 99.2,
+   "buttons": 2
+  },
+  "peak-tapered": {
+   "jacketShade": 113.4,
+   "trouserShade": 102.6,
+   "buttons": 2
+  },
+  "shawl-straight": {
+   "jacketShade": 113.3,
+   "trouserShade": 94.5,
+   "buttons": 2
+  },
+  "shawl-wide": {
+   "jacketShade": 113.3,
+   "trouserShade": 99.6,
+   "buttons": 2
+  },
+  "shawl-tapered": {
+   "jacketShade": 113.3,
+   "trouserShade": 103.0,
+   "buttons": 2
+  },
+  "double-straight": {
+   "jacketShade": 112.5,
+   "trouserShade": 94.2,
+   "buttons": 6
+  },
+  "double-wide": {
+   "jacketShade": 112.5,
+   "trouserShade": 99.2,
+   "buttons": 6
+  },
+  "double-tapered": {
+   "jacketShade": 112.5,
+   "trouserShade": 102.6,
+   "buttons": 6
+  },
+  "none-straight": {
+   "jacketShade": 128.0,
+   "trouserShade": 98.6,
+   "buttons": 0
+  },
+  "none-wide": {
+   "jacketShade": 128.0,
+   "trouserShade": 101.7,
+   "buttons": 0
+  },
+  "none-tapered": {
+   "jacketShade": 128.0,
+   "trouserShade": 104.8,
+   "buttons": 0
+  },
+  "back-jacket-straight": {
+   "jacketShade": 122.2,
+   "trouserShade": 99.7,
+   "buttons": 0
+  },
+  "back-jacket-wide": {
+   "jacketShade": 122.2,
+   "trouserShade": 100.6,
+   "buttons": 0
+  },
+  "back-jacket-tapered": {
+   "jacketShade": 122.2,
+   "trouserShade": 99.8,
+   "buttons": 0
+  },
+  "back-none-straight": {
+   "jacketShade": 128.0,
+   "trouserShade": 103.7,
+   "buttons": 0
+  },
+  "back-none-wide": {
+   "jacketShade": 128.0,
+   "trouserShade": 104.0,
+   "buttons": 0
+  },
+  "back-none-tapered": {
+   "jacketShade": 128.0,
+   "trouserShade": 104.4,
+   "buttons": 0
+  }
+ }
+}

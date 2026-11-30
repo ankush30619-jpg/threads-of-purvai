@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 0 layer preview · Threads of Purvai</title>
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 system-ui,sans-serif;color:#392e27;background:#f3f1ee}
+  main{display:grid;grid-template-columns:340px 1fr;height:100vh}
+  aside{background:#fff;padding:24px;overflow:auto;border-right:1px solid #e7ded2}
+  h1{font:400 24px Georgia,serif;margin:0 0 8px}
+  .note{background:#fbf0dc;padding:10px 12px;margin:0 0 20px}
+  fieldset{border:0;padding:0;margin:0 0 16px}
+  legend{font-weight:600;padding:0;margin-bottom:6px}
+  button{font:inherit;color:inherit;background:#fff;border:1px solid #cdbfae;padding:8px 12px;cursor:pointer}
+  button[aria-pressed="true"]{background:#795743;border-color:#795743;color:#fff}
+  .row{display:flex;flex-wrap:wrap;gap:8px}
+  #status{min-height:3em;overflow-wrap:anywhere}
+  #status.error{color:#9b1c1c}
+  ol{font:12px/1.6 ui-monospace,monospace;padding-left:20px;overflow-wrap:anywhere}
+  #stage{overflow:auto;min-width:0;text-align:center}
+  canvas{height:100vh;width:auto;display:inline-block;vertical-align:top}
+  #stage.zoom canvas{height:250vh}
+  @media(max-width:720px){
+    main{display:flex;flex-direction:column-reverse;height:auto}
+    canvas{height:auto;width:100%}
+    #stage.zoom{text-align:left}
+    #stage.zoom canvas{height:auto;width:220%}
+  }
+</style>
+</head>
+<body>
+<main>
+  <aside>
+    <h1>Layer preview</h1>
+    <p class="note"><strong>Placeholder images.</strong> These are cut from the current site photo to test the pipeline. The artist's renders replace them.</p>
+    <div id="controls"></div>
+    <p id="status" role="status">Loading…</p>
+    <strong>Layers, bottom to top</strong>
+    <ol id="layers"></ol>
+  </aside>
+  <div id="stage"><canvas role="img" aria-label="Suit preview"></canvas></div>
+</main>
+<script type="module">
+import { resolveLayers } from '../engine/layers.mjs';
+import { createCompositor } from '../engine/compositor.mjs';
+
+const status = document.querySelector('#status');
+const canvas = document.querySelector('canvas');
+const stage = document.querySelector('#stage');
+const controls = document.querySelector('#controls');
+const config = { fabrics: {}, options: {}, hide: [] };
+let manifest, compositor, size = 'std';
+
+function show(message, error = false) {
+  status.textContent = message;
+  status.classList.toggle('error', error);
+}
+
+function group(title, choices, current, pick) {
+  const field = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  const row = document.createElement('div');
+  legend.textContent = title;
+  row.className = 'row';
+  for (const [label, value] of choices) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.setAttribute('aria-pressed', String(value === current()));
+    button.addEventListener('click', () => {
+      pick(value);
+      for (const other of row.children) other.setAttribute('aria-pressed', String(other === button));
+      draw();
+    });
+    row.append(button);
+  }
+  field.append(legend, row);
+  controls.append(field);
+}
+
+async function draw() {
+  const started = performance.now();
+  stage.classList.toggle('zoom', size === 'zoom');
+  document.querySelector('#layers').replaceChildren(...resolveLayers(manifest, config).map(layer => {
+    const item = document.createElement('li');
+    item.textContent = layer.path;
+    return item;
+  }));
+  show('Loading layers…');
+  try {
+    if (await compositor.render(canvas, config, { size })) {
+      show(`Shown in ${Math.round(performance.now() - started)} ms at ${canvas.width} × ${canvas.height}.`);
+    }
+  } catch (error) {
+    show(error.message, true);
+  }
+}
+
+const title = text => text.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+const pairs = values => values.map(value => [title(value), value]);
+
+try {
+  const response = await fetch('../manifest.json', { cache: 'no-store' });
+  if (!response.ok) throw new Error('manifest.json not found');
+  manifest = await response.json();
+  compositor = createCompositor({ manifest, baseUrl: '../web' });
+  if (manifest.views.length > 1) {
+    group('View', pairs(manifest.views), () => config.view ?? manifest.views[0], v => config.view = v);
+  }
+  const slots = manifest.layers.map(layer => layer.fabricSlot).filter(Boolean).reverse();
+  for (const slot of slots) {
+    group(`${title(slot)} fabric`, pairs(manifest.fabrics),
+      () => config.fabrics[slot] ?? manifest.fabrics[0], v => config.fabrics[slot] = v);
+  }
+  for (const [name, values] of Object.entries(manifest.options)) {
+    if (values.length > 1) {
+      group(title(name), pairs(values), () => config.options[name] ?? values[0], v => config.options[name] = v);
+    }
+  }
+  group('Jacket', [['Shown', false], ['Hidden', true]],
+    () => config.hide.includes('jacket'), v => config.hide = v ? ['jacket'] : []);
+  group('Size', [['Fit', 'std'], ['Zoom', 'zoom']], () => size, v => size = v);
+  await draw();
+  // Fetch the other fabrics ahead so the next click feels instant.
+  for (const fabric of manifest.fabrics) {
+    compositor.preload({ fabrics: { jacket: fabric, trousers: fabric } }).catch(() => {});
+  }
+} catch (error) {
+  show(`Could not start the preview: ${error.message}`, true);
+}
+</script>
+</body>
+</html>
