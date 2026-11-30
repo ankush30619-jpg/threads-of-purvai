@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -166,6 +166,69 @@ def pictures(looks):
         dress(key, looks, jacket, trousers).crop((128, 40, 1408, 2680)).resize((640, 1320), Image.LANCZOS).save(OUT / f'poster-{name}.webp', quality=88)
 
 
+# Lapel outlines traced on the 1536x2752 photographs, in a crop frame (x = 568 + 0.6u, y = 460 + 0.6v).
+LAPELS = {
+    'notch': [[(222,78),(160,125),(122,160),(82,218),(136,230),(72,268),(110,340),(160,430),(220,530),(290,640),(352,742),(338,690),(305,590),(270,470),(240,350),(230,260),(222,170)],
+              [(486,70),(530,110),(590,155),(628,225),(578,232),(638,266),(600,330),(540,420),(480,510),(420,600),(360,712),(352,700),(385,610),(425,490),(455,380),(478,260),(492,160)]],
+    'shawl': [[(228,68),(183,100),(133,150),(108,200),(106,300),(123,400),(163,500),(213,590),(283,680),(348,745),(333,690),(308,610),(283,520),(253,420),(233,300),(221,200),(221,110)],
+              [(493,65),(543,100),(583,140),(603,180),(605,260),(583,340),(533,450),(473,560),(403,660),(358,742),(363,690),(408,590),(438,490),(468,360),(475,280),(481,200),(493,120)]],
+    'double': [[(230,62),(172,105),(122,150),(95,226),(172,234),(57,236),(117,340),(187,460),(267,580),(347,700),(420,800),(440,800),(400,680),(360,550),(327,480),(287,400),(257,300),(245,200),(230,100)],
+               [(492,65),(537,105),(587,160),(622,228),(552,235),(660,238),(600,330),(540,430),(480,520),(420,610),(380,660),(360,548),(387,450),(427,330),(457,230),(478,140),(492,100)]],
+}
+
+
+def lapel_alpha(style):
+    """Satin area of one jacket photograph, limited to its jacket pixels."""
+    jacket, _ = coverage(JACKETS[style])
+    if style == 'peak':
+        r, g, b = np.moveaxis(photo('suit-peak-lapel'), -1, 0)
+        area = tidy(np.clip((np.minimum(r, g) - b - 90) / 110, 0, 1))
+    else:
+        canvas = Image.new('L', (jacket.shape[1] * 4, jacket.shape[0] * 4), 0)
+        draw = ImageDraw.Draw(canvas)
+        for outline in LAPELS[style]:
+            draw.polygon([((568 + .6 * u) * 4, (460 + .6 * v) * 4) for u, v in outline], fill=255)
+        area = np.asarray(canvas.resize((jacket.shape[1], jacket.shape[0]), Image.BOX)).astype('float32') / 255
+    return area * jacket
+
+
+def hair_layer(style, view):
+    """The new hairstyle as a see-through layer: head area plus the strands over the clothes."""
+    reference = level_background(photo('suit' if view == 'front' else 'back-suit'))
+    changed = level_background(photo(f'hair-{style}-{view}'))
+    height, width = changed.shape[:2]
+    head = np.zeros((height, width), dtype=bool)
+    head[int(height * .02):int(height * .165), int(width * .34):int(width * .66)] = True
+    # Hair is dark and warm; grey cloth in shadow is just as dark but neutral.
+    warm = changed[..., 0] - changed[..., 2]
+    dark = (changed @ LUMA < 98) & (warm > 9) & (np.abs(changed - reference).max(axis=-1) > 24)
+    dark[int(height * .46):] = False
+    dark = ndimage.binary_closing(dark, iterations=3)
+    labels, _ = ndimage.label(dark | head)
+    strands = dark & np.isin(labels, np.unique(labels[head]))
+    alpha = np.maximum(ndimage.gaussian_filter(ndimage.binary_erosion(head, iterations=8).astype('float32'), 5),
+                       # The soft shadow the hair casts on the grey cloth must not travel to other colours.
+                       ndimage.gaussian_filter((ndimage.binary_dilation(strands) & ((warm > 14) | (changed @ LUMA < 46))).astype('float32'), 1.1))
+    # Where the new hair or ear covers what used to be background beside the neck.
+    beside = (reference @ LUMA > 205) & (np.abs(changed - reference).max(axis=-1) > 20)
+    beside &= ndimage.binary_dilation(head | strands, iterations=14)
+    beside[int(height * .21):] = False
+    alpha = np.maximum(alpha, ndimage.gaussian_filter(ndimage.binary_dilation(beside).astype('float32'), .8))
+    return np.dstack([changed, alpha * 255])
+
+
+def extras():
+    for style in ('notch', 'peak', 'shawl', 'double'):
+        area = lapel_alpha(style)
+        for size_name, size in SIZES.items():
+            save(np.dstack([area * 255] * 3), OUT / size_name / f'lapel-{style}.webp', size, lossless=True, method=4)
+    for style in ('loose', 'bob'):
+        for view in ('front', 'back'):
+            layer = Image.fromarray(np.clip(hair_layer(style, view) + .5, 0, 255).astype('uint8'), 'RGBA')
+            for size_name, size in SIZES.items():
+                layer.resize(size, Image.LANCZOS).save(OUT / size_name / f'hair-{style}-{view}.webp', 'WEBP', quality=90, method=5)
+
+
 def main():
     looks = {}
     views = [(key, name, '') for key, name in JACKETS.items()]
@@ -191,6 +254,7 @@ def main():
             looks[key] = {'jacketShade': round(jacket_ref, 1), 'trouserShade': round(trouser_ref, 1), 'buttons': count}
             print(f'{key:18s} buttons {count}  jacket {jacket_ref:.0f}  trousers {trouser_ref:.0f}')
     pictures(looks)
+    extras()
     (OUT / 'looks.json').write_text(json.dumps({'sizes': SIZES, 'looks': looks}, indent=1), encoding='utf-8')
 
 

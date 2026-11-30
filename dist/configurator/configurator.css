@@ -89,3 +89,32 @@
 }
 @media(prefers-reduced-motion:reduce){.layered *{transition:none!important;scroll-behavior:auto!important}}
 .layered .lc-tile svg{width:58px;height:63px}
+.lc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lc-chips button{width:22px;height:22px;border-radius:50%;background:var(--chip);box-shadow:inset 0 0 0 1px #0002;outline-offset:2px}
+.lc-chips button[aria-pressed=true]{outline:2px solid var(--ink)}
+.lc-cell{position:relative;min-width:0}
+.lc-cell .lc-card{width:100%}
+.lc-info{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#ffffffe8;color:#3a312a;font:italic 600 12px Georgia,serif;opacity:0}
+.lc-cell:hover .lc-info,.lc-info:focus-visible{opacity:1}
+@media(hover:none){.lc-info{opacity:1}}
+.lc-links{display:flex;gap:18px}
+.layered .designer-option legend small{color:var(--soft);font-weight:400;margin-left:6px}
+.layered .designer-option .designer-choice{text-transform:none}
+.layered h3{font:400 18px Georgia,serif;margin:20px 0 4px}
+.lc-suggest{font-size:12px;line-height:1.7;background:#f6f2ec;border-radius:6px;padding:10px 12px;margin:8px 0}
+.lc-suggest button{margin-left:6px;border:1px solid #745240;border-radius:999px;padding:3px 12px;font-size:11px}
+.lc-dialog{width:min(94vw,440px);max-height:90vh;overflow:auto;border:0;border-radius:10px;padding:26px;color:#2f2823;box-shadow:0 24px 80px #1a100855}
+.lc-dialog::backdrop{background:#1b1410a8}
+.lc-dialog h2{font:400 26px Georgia,serif;margin:0 0 12px}
+.lc-dialog img{width:100%;aspect-ratio:1.8;object-fit:cover;border-radius:8px;margin:14px 0 16px}
+.lc-dialog dl{margin:0 0 6px}
+.lc-dialog dl>div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #eee8e0;font-size:13px}
+.lc-dialog dt{color:#8a8078}
+.lc-dialog dd{margin:0;text-align:right;text-transform:capitalize}
+.lc-dialog input{width:100%;border:1px solid #d8d1c7;border-radius:6px;padding:10px}
+.lc-dialog .lc-next{display:block;width:100%;margin-top:16px;background:#745240;color:#fff;border-radius:999px;padding:13px}
+.lc-close{position:absolute;top:10px;right:14px;font-size:24px}
+@media(max-width:1180px){.layered .lc-side .lc-links{gap:14px}}
+.layered .lc-links{flex-wrap:wrap;justify-content:flex-end;row-gap:4px;column-gap:16px}
+.layered .lc-views button{padding-inline:7px;min-width:46px}
+@media(max-width:1180px){.layered .lc-links{justify-content:flex-start}}

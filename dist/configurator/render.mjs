@@ -118,6 +118,48 @@ export function recolor(pixels, mask, { width, jacket, trousers, button, jacketS
   }
 }
 
+export const BACKDROP = [240, 236, 231];
+
+/** Glossy facing on the lapel pixels given by `area` (0-255), shaded like the photograph. */
+export function satinFinish(pixels, shade, area, color, reference) {
+  for (let p = 0; p < area.length; p++) {
+    const alpha = area[p] / 255;
+    if (!alpha) continue;
+    const light = shade[p] / reference;
+    const gloss = Math.max(0, light - .9) * 150 + Math.max(0, light - 1.1) * 190;
+    for (let c = 0; c < 3; c++) {
+      const target = clamp(color[c] * (.72 + .55 * (light - .7)) + gloss, 0, 255);
+      pixels[p * 4 + c] += (target - pixels[p * 4 + c]) * alpha;
+    }
+  }
+}
+
+/** Keep one garment on the page colour. Returns its bounds [left, top, right, bottom]. */
+export function isolate(pixels, mask, width, garment) {
+  let left = width, top = Infinity, right = -1, bottom = -1;
+  const count = pixels.length / 4, cover = new Uint8ClampedArray(count);
+  for (let p = 0; p < count; p++) {
+    const r = mask[p * 4], g = mask[p * 4 + 1], button = !r && !g ? mask[p * 4 + 2] : 0;
+    cover[p] = garment === 'jacket' ? r + button : g;
+  }
+  // A part-covered pixel with solid cloth or button on both sides is a seam inside the garment.
+  const solid = p => p >= 0 && p < count && cover[p] > 215;
+  const enclosed = (p, step) => [1, 2, 3, 4].some(n => solid(p - n * step)) && [1, 2, 3, 4].some(n => solid(p + n * step));
+  for (let i = 0, p = 0; i < pixels.length; i += 4, p++) {
+    const seam = cover[p] > 0 && cover[p] <= 215 && (enclosed(p, 1) || enclosed(p, width));
+    const alpha = seam ? 1 : cover[p] / 255;
+    for (let c = 0; c < 3; c++) pixels[i + c] = BACKDROP[c] + (pixels[i + c] - BACKDROP[c]) * alpha;
+    if (alpha > .5) {
+      const x = p % width, y = (p - x) / width;
+      if (x < left) left = x;
+      if (x > right) right = x;
+      if (y < top) top = y;
+      if (y > bottom) bottom = y;
+    }
+  }
+  return right < 0 ? null : [left, top, right, bottom];
+}
+
 export const BUTTONS = {
   horn: null, corozo: [128, 92, 62], metal: [190, 156, 90], shell: [222, 214, 200], covered: 'cloth'
 };
@@ -169,16 +211,23 @@ const latest = new WeakMap();
 export async function renderSuit(canvas, config = {}) {
   const request = {};
   latest.set(canvas, request);
-  const framing = FRAMES[config.framing] ? config.framing : 'full';
+  const solo = ['jacket', 'trousers'].includes(config.solo) ? config.solo : null;
+  const framing = !solo && FRAMES[config.framing] ? config.framing : 'full';
   const size = config.size === 'zoom' || framing !== 'full' ? 'zoom' : 'std';
-  const key = lookKey(config);
+  // The trousers alone come from the picture without a jacket, so the waist is complete.
+  const key = lookKey(solo ? { ...config, view: 'front', showJacket: solo === 'jacket' } : config);
+  const style = key.split('-')[0];
+  const hair = !solo && ['loose', 'bob'].includes(config.hair) ? config.hair : null;
+  const satin = config.satin && config.jacket && ['notch', 'peak', 'shawl', 'double'].includes(style);
   try {
-    const [info, photo, mask, jacket, trousers] = await Promise.all([
+    const [info, photo, mask, jacket, trousers, lapel, hairLayer] = await Promise.all([
       manifest(),
       picture(new URL(`${size}/${key}.webp`, ASSETS).href),
       picture(new URL(`${size}/${key}-mask.webp`, ASSETS).href),
       config.jacket ? cloth(config.jacket) : null,
-      config.trousers ? cloth(config.trousers) : null
+      config.trousers ? cloth(config.trousers) : null,
+      satin ? picture(new URL(`${size}/lapel-${style}.webp`, ASSETS).href) : null,
+      hair ? remember(`hair:${size}:${hair}:${config.view}`, () => image(new URL(`${size}/hair-${hair}-${config.view === 'back' ? 'back' : 'front'}.webp`, ASSETS).href)) : null
     ]);
     if (latest.get(canvas) !== request) return false;
     const output = new ImageData(new Uint8ClampedArray(photo.data), photo.width, photo.height);
@@ -188,11 +237,27 @@ export async function renderSuit(canvas, config = {}) {
       button: finish === 'cloth' ? (jacket || {}).color : finish,
       jacketShade: info.looks[key].jacketShade, trouserShade: info.looks[key].trouserShade
     });
+    if (lapel) {
+      const count = photo.width * photo.height, shade = new Uint8ClampedArray(count), area = new Uint8ClampedArray(count);
+      for (let p = 0; p < count; p++) {
+        shade[p] = mask.data[p * 4 + 2];
+        area[p] = mask.data[p * 4] ? lapel.data[p * 4] : 0;
+      }
+      const base = (jacket || {}).color || [110, 110, 110];
+      satinFinish(output.data, shade, area, config.satinColor || base.map(v => v * .82), info.looks[key].jacketShade);
+    }
+    const bounds = solo ? isolate(output.data, mask.data, photo.width, solo) : null;
     const full = document.createElement('canvas');
     full.width = photo.width; full.height = photo.height;
     full.getContext('2d').putImageData(output, 0, 0);
+    if (hairLayer) full.getContext('2d').drawImage(hairLayer, 0, 0, photo.width, photo.height);
     const [fx, fy, fw, fh] = FRAMES[framing];
-    const box = [fx * photo.width, fy * photo.height, fw * photo.width, fh * photo.height].map(Math.round);
+    let box = [fx * photo.width, fy * photo.height, fw * photo.width, fh * photo.height].map(Math.round);
+    if (bounds) {
+      const pad = Math.round(photo.width * .04);
+      const x = Math.max(0, bounds[0] - pad), y = Math.max(0, bounds[1] - pad);
+      box = [x, y, Math.min(photo.width, bounds[2] + pad) - x, Math.min(photo.height, bounds[3] + pad) - y];
+    }
     canvas.width = box[2]; canvas.height = box[3];
     canvas.getContext('2d').drawImage(full, ...box, 0, 0, box[2], box[3]);
     return true;

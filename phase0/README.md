@@ -67,12 +67,17 @@ The Atelier's trouser suit, blazer and trousers use photographs made in Google F
 | --- | --- |
 | `source/` | 2K photographs and key-colour masks (kept locally, not in git; back them up) |
 | `tools/build_suit.py` | Builds every look and its mask into `dist/configurator/assets/` |
-| `dist/configurator/render.mjs` | Recolours only the garment pixels for any fabric |
+| `dist/configurator/render.mjs` | Recolours only the garment pixels for any fabric; satin lapels, hairstyle layer and single-garment views |
+| `dist/configurator/features.mjs` | Size suggestion, share links and add-on prices |
 | `dist/configurator/ui.mjs`, `configurator.css` | Designer page layout |
 
-Covered: lapel (notch, peak, shawl), single or double front, trousers (straight, wide, tapered), jacket on or off, front and back, button finish, 168 sample fabrics. Pockets, button count, fit, length, hem, lining and initials are saved as specification only.
+Covered: lapel (notch, peak, shawl), single or double front, satin lapel facing (tonal or black), trousers (straight, wide, tapered), jacket on or off, front and back, jacket or trousers alone, three hairstyles, button finish, 168 sample fabrics with colour chips, season filter and fabric details, size suggestion from the sample chart, share link, review before adding to the bag. Pockets, button count, fit, length, hem, lining and initials are saved as specification only.
 
-Stripes and checks are drawn onto the photograph, so they do not turn with every seam. The pictures carry Flow's visible AI mark and are labelled as AI-generated on the page.
+A share link holds the look only. Size, measurements and initials are never put in it.
+
+Stripes and checks are drawn onto the photograph, so they do not turn with every seam. Satin areas for notch, shawl and double lapels are hand-traced in `build_suit.py` (`LAPELS`). The jacket-alone view is cut from the picture on the model. The pictures carry Flow's visible AI mark and are labelled as AI-generated on the page.
+
+Try on me and the other garment families still use the older renderers.
 
 Rebuild after changing a source picture:
 

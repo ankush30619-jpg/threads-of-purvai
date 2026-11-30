@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { lookKey, recolor, prepareCloth } from '../../dist/configurator/render.mjs';
+import { lookKey, recolor, prepareCloth, satinFinish, isolate } from '../../dist/configurator/render.mjs';
 
 const assets = new URL('../../dist/configurator/assets/', import.meta.url);
 const looks = JSON.parse(readFileSync(new URL('looks.json', assets))).looks;
@@ -78,4 +78,36 @@ test('cloth takes its colour from the swatch and flattens its lighting', () => {
   assert.deepEqual(cloth.color.map(Math.round), [100, 100, 100]);
   const centre = cloth.texture[10 * size + 8];
   assert.ok(Math.abs(centre) < .08, `broad lighting should be removed, got ${centre}`);
+});
+
+test('satin changes only the lapel pixels', () => {
+  const pixels = new Uint8ClampedArray([100, 100, 100, 255, 100, 100, 100, 255]);
+  satinFinish(pixels, new Uint8ClampedArray([115, 115]), new Uint8ClampedArray([0, 255]), [20, 20, 30], 115);
+  assert.deepEqual([...pixels.slice(0, 3)], [100, 100, 100]);
+  assert.ok(pixels[4] < 60 && pixels[6] > pixels[4], [...pixels.slice(4, 7)].join());
+});
+
+test('a single-garment view keeps that garment and its buttons on the page colour', () => {
+  const pixels = new Uint8ClampedArray([10, 10, 10, 255, 10, 10, 10, 255, 10, 10, 10, 255, 10, 10, 10, 255]);
+  const mask = new Uint8ClampedArray([255, 0, 90, 255, 0, 255, 90, 255, 0, 0, 255, 255, 0, 0, 0, 255]);
+  const box = isolate(pixels, mask, 4, 'jacket');
+  const at = i => [...pixels.slice(i * 4, i * 4 + 3)];
+  assert.deepEqual([at(0), at(1), at(2), at(3)], [[10, 10, 10], [240, 236, 231], [10, 10, 10], [240, 236, 231]]);
+  assert.deepEqual(box, [0, 0, 2, 0]);
+});
+
+test('every hairstyle and lapel finish has its picture', () => {
+  for (const size of ['std', 'zoom']) {
+    for (const style of ['loose', 'bob']) for (const view of ['front', 'back'])
+      assert.ok(existsSync(new URL(`${size}/hair-${style}-${view}.webp`, assets)), `hair ${style} ${view} ${size}`);
+    for (const key of Object.keys(looks).filter(k => /^(notch|peak|shawl|double)-/.test(k)))
+      assert.ok(existsSync(new URL(`${size}/lapel-${key.split('-')[0]}.webp`, assets)), `lapel ${key} ${size}`);
+  }
+});
+
+test('a single-garment view has no pale ring where a button meets the cloth', () => {
+  const pixels = new Uint8ClampedArray([20, 20, 20, 255, 20, 20, 20, 255, 20, 20, 20, 255]);
+  const mask = new Uint8ClampedArray([255, 0, 90, 255, 110, 0, 90, 255, 0, 0, 255, 255]);
+  isolate(pixels, mask, 3, 'jacket');
+  assert.deepEqual([...pixels.slice(4, 7)], [20, 20, 20]);
 });
