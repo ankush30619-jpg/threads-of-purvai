@@ -1,0 +1,21 @@
+{
+  "garment": "trouser-suit",
+  "views": ["front"],
+  "masterSize": [2160, 3840],
+  "webSizes": { "std": [1080, 1920], "zoom": [1620, 2880] },
+  "fabrics": ["crepe-champagne", "crepe-merlot", "crepe-ink"],
+  "options": {
+    "hair": ["bun"],
+    "closure": ["single"],
+    "lapel": ["notch"],
+    "cut": ["straight"],
+    "buttons": ["horn"]
+  },
+  "layers": [
+    { "id": "model", "z": 100, "keys": ["hair"] },
+    { "id": "shirt", "z": 200, "keys": [] },
+    { "id": "trousers", "z": 300, "keys": ["cut"], "fabricSlot": "trousers" },
+    { "id": "jacket", "z": 400, "keys": ["closure", "lapel"], "fabricSlot": "jacket", "group": "jacket" },
+    { "id": "buttons", "z": 500, "keys": ["closure", "buttons"], "group": "jacket" }
+  ]
+}
