@@ -10,7 +10,7 @@
 .lc-steps svg{width:25px;height:25px}
 .lc-steps button[aria-selected=true]{color:var(--ink);background:#fff;box-shadow:0 5px 22px #3c2b1a14}
 .layered .designer-gallery{grid-column:3;grid-row:1;min-height:0;height:auto;position:relative;display:block;background:transparent}
-.layered .designer-stage{position:absolute;inset:6px 0 80px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.layered .designer-stage{position:absolute;inset:6px 0 108px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .layered .designer-stage canvas{display:block;height:100%;width:auto;max-width:100%;max-height:100%;object-fit:contain}
 .layered .designer-stage.magnified{display:block;overflow:auto;cursor:grab;text-align:center}
 .layered .designer-stage.magnified canvas{display:inline-block;height:230%;max-height:none;max-width:none;transform:none}
